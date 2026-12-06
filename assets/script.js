@@ -407,7 +407,10 @@ var WT = (function () {
   // 11: Terminliste aus termine.xlsx
   //     Liest die Excel-Datei im Browser aus (Bibliothek: SheetJS,
   //     lokal unter assets/xlsx.full.min.js -- siehe termine.html).
-  //     Spalten in der Excel-Datei: Datum | Uhrzeit | Ort | Veranstaltung | Info
+  //     Spalten in der Excel-Datei: Datum | Uhrzeit | Ort | Veranstaltung | Info | Bild
+  //     Bild (optional): Dateiname eines Fotos/Plakats im Ordner assets/termine/,
+  //     z. B. "mitsing-party-2027.jpg". Es erscheint klein rechts neben dem
+  //     Termin; antippen oeffnet es gross.
   //     Zeigt nur Termine ab heute, aufsteigend sortiert.
   // ---------------------------------------------------------------
   var WOCHENTAGE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
@@ -469,6 +472,16 @@ var WT = (function () {
     }
 
     teile.push('  </div>');
+    if (t.bild) {
+      var src = /[\/:]/.test(t.bild) ? t.bild : 'assets/termine/' + t.bild;
+      src = src.split('/').map(function (teil, i) {
+        return /^https?:$/.test(teil) ? teil : encodeURIComponent(decodeURIComponent(teil));
+      }).join('/');
+      var titel = 'Plakat ' + (t.veranstaltung || 'zum Termin') + ' gro\u00df ansehen';
+      teile.push('  <a class="termin-bild" href="' + src + '" target="_blank" rel="noopener" aria-label="' + termineTextSchuetzen(titel) + '">');
+      teile.push('    <img src="' + src + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()">');
+      teile.push('  </a>');
+    }
     teile.push('</article>');
     return teile.join('\n');
   }
@@ -505,7 +518,8 @@ var WT = (function () {
             uhrzeit: String(z['Uhrzeit'] || '').trim(),
             ort: String(z['Ort'] || '').trim(),
             veranstaltung: String(z['Veranstaltung'] || '').trim(),
-            info: String(z['Info'] || '').trim()
+            info: String(z['Info'] || '').trim(),
+            bild: String(z['Bild'] || '').trim()
           };
         }).filter(function (t) { return t.datum && t.datum >= heute; })
           .sort(function (a, b) { return a.datum - b.datum; });

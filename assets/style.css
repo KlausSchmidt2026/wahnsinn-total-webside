@@ -1460,6 +1460,30 @@ main > section:first-child { border-top: none; }
   padding-top: 0.45rem;
 }
 
+/* --- Optionales Bild (Plakat) rechts im Termin --- */
+
+.termin-bild {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.7rem 0.55rem 0;
+}
+
+.termin-bild img {
+  display: block;
+  width: 70px;
+  height: 98px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+  transition: transform 0.18s var(--ease);
+}
+
+.termin-bild:hover img,
+.termin-bild:focus-visible img { transform: scale(1.06) rotate(-2deg); }
+
 /* --- Variante fuer die dunkle Teaser-Sektion auf der Startseite --- */
 
 .termine-liste--teaser .termin-karte {
@@ -1497,6 +1521,8 @@ main > section:first-child { border-top: none; }
   .termin-tag { font-size: 1.8rem; }
   .termin-monat { font-size: 0.88rem; }
   .termin-inhalt { padding: 0.75rem 0.9rem; }
+  .termin-bild { padding-right: 0.55rem; }
+  .termin-bild img { width: 56px; height: 78px; }
   .termin-veranstaltung { font-size: 1.2rem; }
 }
 
